@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Справочник по заболеваниям, симптомам, лабораторным анализам и лекарственным препаратам.">
-<title>Медицинская база — справочник</title>
+<meta name="description" content="Справочник по заболеваниям, симптомам, лабораторным анализам и лекарственным препаратам." data-i18n-content="header.subtitle">
+<title data-i18n="site.title">Медицинская база — справочник</title>
 <style>
 /* ================================ ОСНОВНЫЕ СТИЛИ И СБРОС ================================ */
 * {
@@ -136,6 +136,61 @@ h1, h2, h3, h4, .nav-brand {
   align-items: center;
   gap: 12px;
 }
+
+.lang-switcher {
+  background: rgba(255, 179, 71, 0.12);
+  border: 1px solid rgba(255, 179, 71, 0.35);
+  color: #ffb347;
+  padding: 8px 10px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  font-weight: 600;
+  min-width: 90px;
+}
+
+.light-theme .lang-switcher {
+  background: rgba(217, 119, 6, 0.10);
+  border-color: rgba(217, 119, 6, 0.35);
+  color: #c2410c;
+}
+
+.lang-menu {
+  position: fixed;
+  bottom: 90px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 190px;
+  padding: 8px;
+  border: 1px solid rgba(255, 179, 71, 0.35);
+  border-radius: 8px;
+  background: #1e2f26;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  z-index: 1001;
+}
+
+.light-theme .lang-menu {
+  background: #fdf8ee;
+  border-color: rgba(217, 119, 6, 0.40);
+  box-shadow: 0 10px 40px rgba(120, 80, 30, 0.20);
+}
+
+.lang-menu button {
+  background: transparent;
+  border: none;
+  color: #f2ede2;
+  padding: 10px 14px;
+  border-radius: 4px;
+  text-align: left;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.light-theme .lang-menu button { color: #2e2a22; }
+.lang-menu button:hover { background: rgba(255, 179, 71, 0.15); }
+.lang-menu button.active { background: linear-gradient(135deg, #2ea87c, #1a8f68); color: #fff; }
 
 /* ================================ МОБИЛЬНАЯ НАВИГАЦИЯ ================================ */
 .mobile-nav {
@@ -630,13 +685,13 @@ h1 {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 11px 16px;
-  background: rgba(255, 179, 71, 0.10);
-  border-radius: 4px;
+  padding: 12px 16px;
+  background: rgba(232, 180, 74, 0.12);
+  border-radius: 8px;
   cursor: pointer;
   margin-bottom: 8px;
   transition: all 0.25s;
-  border: 1px solid rgba(255, 179, 71, 0.25);
+  border: 1px solid #e8b44a;
 }
 
 .light-theme .symptom-group-header {
@@ -951,15 +1006,19 @@ h1 {
   .panel { padding: 18px; }
   .symptom-group-content { padding: 10px; }
   .modal-content { width: 95%; padding: 20px; }
+  .bottom-nav-buttons { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .bottom-nav-btn { min-width: 0; padding: 8px 4px; }
 }
 
 @media (max-width: 480px) {
   .bottom-nav-btn span { font-size: 0.7rem; }
-  .bottom-nav-btn { padding: 8px 10px; min-width: 58px; }
+  .bottom-nav-btn { padding: 8px 4px; min-width: 0; }
   .button { padding: 10px 16px; font-size: 0.9rem; }
 }
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<script src="data/i18n-ui.js"></script>
+<script src="js/i18n.js"></script>
 </head>
 
 <body>
@@ -988,6 +1047,13 @@ h1 {
 </a>
 </div>
 <div class="nav-utils">
+<select id="langSwitcher" class="lang-switcher" title="Язык интерфейса" aria-label="Язык интерфейса" data-i18n-title="lang.title" data-i18n-aria-label="lang.title">
+<option value="ru">RU — Русский</option>
+<option value="en">EN — English</option>
+<option value="uz">UZ — Oʻzbekcha</option>
+<option value="kk">KK — Қазақша</option>
+<option value="ky">KY — Кыргызча</option>
+</select>
 <button class="theme-btn" id="theme-toggle" title="Переключить тему">
 <i class="fas fa-moon"></i>
 </button>
@@ -1016,7 +1082,7 @@ h1 {
 <section id="diseases" class="screen active">
 <div class="panel">
 <h2><i class="fas fa-stethoscope"></i> Поиск заболеваний</h2>
-<input type="text" id="diseaseSearch" placeholder="Поиск по названию, МКБ или симптомам..."  class="search-box">
+<input type="text" id="diseaseSearch" placeholder="Поиск по названию, МКБ или симптомам..." data-i18n-placeholder="diseases.searchPlaceholder" class="search-box">
 
 <div style="display: flex; flex-wrap: wrap; gap: 10px; margin: 15px 0; align-items: center;">
 <div class="season-filter" style="display: flex; flex-wrap: wrap; gap: 5px;">
@@ -1067,9 +1133,9 @@ h1 {
 <h2><i class="fas fa-weight-scale"></i> Калькулятор ИМТ</h2>
 <div class="bmi-calculator">
 <label>Вес (кг):</label>
-<input type="number" id="weight" placeholder="Введите вес" class="search-box">
+<input type="number" id="weight" placeholder="Введите вес" data-i18n-placeholder="bmi.weightPlaceholder" class="search-box">
 <label>Рост (см):</label>
-<input type="number" id="height" placeholder="Введите рост" class="search-box">
+<input type="number" id="height" placeholder="Введите рост" data-i18n-placeholder="bmi.heightPlaceholder" class="search-box">
 <button id="calculateBMI" class="button">Рассчитать</button>
 <div class="bmi-result" id="bmiResult"></div>
 </div>
@@ -1120,7 +1186,7 @@ h1 {
 
 <div style="margin-bottom: 15px;">
 <label style="display: block; margin-bottom: 8px;">Введите значение:</label>
-<input type="number" id="labValueInput" placeholder="Введите значение" class="search-box" style="margin-bottom: 10px;">
+<input type="number" id="labValueInput" placeholder="Введите значение" data-i18n-placeholder="lab.valuePlaceholder" class="search-box" style="margin-bottom: 10px;">
 <select id="labUnitSelect" class="search-box" style="margin-bottom: 15px;">
 <option value="g_l">г/л</option>
 <option value="mmol_l">ммоль/л</option>
@@ -1149,7 +1215,7 @@ h1 {
 <h2><i class="fas fa-pills"></i> Каталог препаратов</h2>
 <div class="pharma-stats" id="catalogStats"></div>
 <div style="display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0;">
-<input type="text" id="pharmaSearchInput" placeholder="Поиск по названию или МНН"  class="search-box" style="flex: 1;">
+<input type="text" id="pharmaSearchInput" placeholder="Поиск по названию или МНН" data-i18n-placeholder="pharma.searchPlaceholder" class="search-box" style="flex: 1;">
 <select id="groupFilter" class="search-box" style="min-width: 150px;">
 <option value="">Все группы</option>
 </select>
@@ -1183,6 +1249,17 @@ h1 {
 <i class="fas fa-pills"></i>
 <span>Препараты</span>
 </button>
+<button class="bottom-nav-btn" id="mobile-lang-toggle" type="button" title="Язык интерфейса" aria-label="Язык интерфейса" data-i18n-title="lang.title" data-i18n-aria-label="lang.title">
+<i class="fas fa-globe"></i>
+<span id="mobile-lang-label">RU</span>
+</button>
+</div>
+<div id="langMenu" class="lang-menu hidden" role="menu" aria-label="Выбрать язык" data-i18n-aria-label="lang.menuTitle">
+<button type="button" data-lang="ru" role="menuitem">RU · Русский</button>
+<button type="button" data-lang="en" role="menuitem">EN · English</button>
+<button type="button" data-lang="uz" role="menuitem">UZ · Oʻzbekcha</button>
+<button type="button" data-lang="kk" role="menuitem">KK · Қазақша</button>
+<button type="button" data-lang="ky" role="menuitem">KY · Кыргызча</button>
 </div>
 </nav>
 
@@ -18240,7 +18317,7 @@ filterDiseases();
 displayMedications();
 
 // Инициализация навигации
-const navLinks = document.querySelectorAll('.nav-link, .bottom-nav-btn');
+const navLinks = document.querySelectorAll('.nav-link[data-target], .bottom-nav-btn[data-target]');
 navLinks.forEach(link => {
 link.addEventListener('click', function() {
 const target = this.dataset.target;
