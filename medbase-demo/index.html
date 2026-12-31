@@ -3,8 +3,9 @@
 
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Медицинская База — Offline</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Справочник по заболеваниям, симптомам, лабораторным анализам и лекарственным препаратам.">
+<title>Медицинская база — справочник</title>
 <style>
 /* ================================ ОСНОВНЫЕ СТИЛИ И СБРОС ================================ */
 * {
@@ -245,6 +246,17 @@ h1 {
 }
 
 .light-theme .subtitle { color: #7a7468; }
+
+.medical-disclaimer {
+  max-width: 860px;
+  margin: 16px auto 0;
+  padding: 12px 16px;
+  border: 1px solid #e8b44a;
+  border-radius: 8px;
+  background: rgba(232, 180, 74, 0.12);
+  font-size: 0.95rem;
+  text-align: left;
+}
 
 /* ================================ ЭКРАНЫ И ПАНЕЛИ ================================ */
 .screen { display: none; }
@@ -946,7 +958,7 @@ h1 {
   .bottom-nav-btn { padding: 8px 10px; min-width: 58px; }
   .button { padding: 10px 16px; font-size: 0.9rem; }
 }
-</style>`
+</style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 
@@ -985,8 +997,11 @@ h1 {
 
 <!-- Заголовок -->
 <header>
-<h1>Медицинская База — Offline</h1>
-<p class="subtitle">Полная медицинская информация о заболеваниях, препаратах и анализах</p>
+<h1>Медицинская база — справочник</h1>
+<p class="subtitle">Справочник по заболеваниям, симптомам, лабораторным анализам и препаратам</p>
+<p class="medical-disclaimer" role="note">
+<strong>Важно.</strong> Материалы приведены только для справки и не являются медицинской рекомендацией. Они могут быть неполными или устаревшими и не подходят для самодиагностики или самолечения. Для решений о здоровье, диагностике и лечении обратитесь к квалифицированному медицинскому специалисту и сверяйтесь с действующими рекомендациями и инструкциями в вашем регионе.
+</p>
 <p style="color: #4cc9f0; font-size: 0.9rem; margin-top: 10px;">
 <i class="fas fa-info-circle"></i> Цветовая схема: 
 <span style="color: #4cc9f0;">Голубой</span> - заголовки, 
