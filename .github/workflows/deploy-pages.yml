@@ -28,6 +28,9 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
+      - name: Verify site entry point
+        run: test -s medbase-demo/index.html
+
       - name: Upload site files
         uses: actions/upload-pages-artifact@v3
         with:
